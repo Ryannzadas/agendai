@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cancelarPeloPainel as cancelarAgendamento } from "@/lib/comprovante";
 import * as equipe from "@/lib/nucleo/equipe";
 import * as nucleo from "@/lib/nucleo/estabelecimentos";
 import { papelNo } from "@/lib/nucleo/estabelecimentos";
@@ -103,6 +104,14 @@ export async function apagarBloqueio(estabId: string, bloqueioId: string) {
   if ("erro" in p) return p;
   const r = await equipe.apagarBloqueio(p.db, p.u, bloqueioId);
   revalidatePath(`/painel/${estabId}/bloqueios`);
+  return r;
+}
+
+export async function cancelarPeloPainel(estabId: string, agendamentoId: string) {
+  const p = await preparar();
+  if ("erro" in p) return p;
+  const r = await cancelarAgendamento(p.db, p.u, agendamentoId);
+  revalidatePath(`/painel/${estabId}/agenda`);
   return r;
 }
 

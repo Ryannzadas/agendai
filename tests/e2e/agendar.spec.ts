@@ -28,4 +28,14 @@ test("cliente marca um horário pelo celular e recebe o comprovante", async ({ p
   await expect(page.getByRole("link", { name: "Ver comprovante ou cancelar" })).toHaveAttribute("href", /^\/c\/[A-Za-z0-9_-]{43}$/);
   await expect.poll(() => abriuWhatsapp.length).toBeGreaterThan(0);
   expect(erros.filter((e) => /Content Security Policy|Refused/.test(e))).toEqual([]);
+
+  // Abrir o comprovante não cancela; só o botão.
+  const comprovante = await page.getByRole("link", { name: "Ver comprovante ou cancelar" }).getAttribute("href");
+  await page.goto(comprovante!);
+  await page.reload();
+  await expect(page.getByText("Cliente E2E, seu horário está marcado")).toBeVisible();
+  await page.getByRole("button", { name: "Cancelar agendamento" }).click();
+  await page.getByRole("button", { name: "Sim, cancelar" }).click();
+  await expect(page.getByText("Agendamento cancelado")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Marcar outro horário" })).toBeVisible();
 });
