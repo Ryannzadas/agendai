@@ -18,7 +18,7 @@ export default async function LayoutPainel({ children, params }: LayoutProps<"/p
           ["Estabelecimento", `${base}/configuracoes`],
         ]
       : []),
-    ["Avisos no celular", `/painel/notificacoes?estab=${e.id}`],
+    ["Avisos no celular", `${base}/avisos`],
   ];
 
   return (

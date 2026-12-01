@@ -21,6 +21,19 @@ test("profissional não vê o agendamento de outro", async ({ context, page, bas
   await expect(page.getByText("Maria Painel")).toHaveCount(0);
 });
 
+test("tela de avisos registra o service worker sem erro de CSP", async ({ context, page, baseURL }) => {
+  const { estabId, donoId } = ids();
+  const erros: string[] = [];
+  page.on("console", (m) => m.type() === "error" && erros.push(m.text()));
+  await entrarComo(context, donoId, baseURL!);
+  await page.goto(`/painel/${estabId}/avisos`);
+  await expect(page.getByRole("heading", { name: "Avisos no celular" })).toBeVisible();
+  await expect(page.getByText("Verificando este aparelho…")).toHaveCount(0);
+  await expect(page.getByText("Também quero os avisos dos horários da equipe")).toBeVisible();
+  await expect.poll(() => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration("/sw.js")))).toBe(true);
+  expect(erros.filter((e) => /Content Security Policy|Refused/.test(e))).toEqual([]);
+});
+
 test("profissional não abre as telas do dono", async ({ context, page, baseURL }) => {
   const { estabId, profId } = ids();
   await entrarComo(context, profId, baseURL!);

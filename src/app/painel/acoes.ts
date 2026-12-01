@@ -115,6 +115,16 @@ export async function cancelarPeloPainel(estabId: string, agendamentoId: string)
   return r;
 }
 
+/** O dono liga/desliga os avisos dos horários da equipe (os próprios continuam chegando). */
+export async function salvarAvisosEquipe(estabId: string, ligado: boolean) {
+  const p = await preparar();
+  if ("erro" in p) return p;
+  const { data: m } = await p.db.from("membros").select("id, papel").eq("estabelecimento_id", estabId).eq("usuario_id", p.u.id).eq("ativo", true).maybeSingle();
+  if (m?.papel !== "dono") return { erro: "Só o dono pode fazer isso." };
+  const { error } = await p.db.from("membros").update({ avisos_equipe: ligado }).eq("id", m.id);
+  return error ? { erro: "Não deu para salvar." } : { ok: true as const };
+}
+
 const EXTENSAO: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 /** Envia logo, capa, foto de serviço (dono) ou foto do próprio membro. Devolve a URL pública. */
