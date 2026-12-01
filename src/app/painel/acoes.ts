@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import * as equipe from "@/lib/nucleo/equipe";
 import * as nucleo from "@/lib/nucleo/estabelecimentos";
 import { papelNo } from "@/lib/nucleo/estabelecimentos";
 import { validarImagem } from "@/lib/nucleo/validacao";
@@ -70,6 +71,38 @@ export async function removerMembro(estabId: string, membroId: string) {
   if ("erro" in p) return p;
   const r = await nucleo.removerMembro(p.db, p.u, membroId);
   revalidatePath(`/painel/${estabId}/equipe`);
+  return r;
+}
+
+export async function salvarPerfilMembro(estabId: string, membroId: string, d: Parameters<typeof equipe.salvarPerfilMembro>[3]) {
+  const p = await preparar();
+  if ("erro" in p) return p;
+  const r = await equipe.salvarPerfilMembro(p.db, p.u, membroId, d);
+  revalidatePath(`/painel/${estabId}`, "layout");
+  return r;
+}
+
+export async function salvarJornada(estabId: string, membroId: string, jornadas: Parameters<typeof equipe.salvarJornada>[3]) {
+  const p = await preparar();
+  if ("erro" in p) return p;
+  const r = await equipe.salvarJornada(p.db, p.u, membroId, jornadas);
+  revalidatePath(`/painel/${estabId}/meus-horarios`);
+  return r;
+}
+
+export async function criarBloqueio(estabId: string, membroId: string, d: Parameters<typeof equipe.criarBloqueio>[3]) {
+  const p = await preparar();
+  if ("erro" in p) return p;
+  const r = await equipe.criarBloqueio(p.db, p.u, membroId, d);
+  revalidatePath(`/painel/${estabId}/bloqueios`);
+  return r;
+}
+
+export async function apagarBloqueio(estabId: string, bloqueioId: string) {
+  const p = await preparar();
+  if ("erro" in p) return p;
+  const r = await equipe.apagarBloqueio(p.db, p.u, bloqueioId);
+  revalidatePath(`/painel/${estabId}/bloqueios`);
   return r;
 }
 

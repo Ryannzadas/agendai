@@ -8,6 +8,27 @@ export function validarSlug(slug: string): string | null {
   return null;
 }
 
+export type JornadaEntrada = { diaSemana: number; inicio: string; fim: string };
+const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+
+/** Jornada da semana: horas HH:MM, fim depois do início e nada sobreposto no mesmo dia. */
+export function validarJornadas(jornadas: JornadaEntrada[]): string | null {
+  if (jornadas.length > 42) return "Horários demais. Use no máximo 6 intervalos por dia.";
+  for (const j of jornadas) {
+    if (!Number.isInteger(j.diaSemana) || j.diaSemana < 0 || j.diaSemana > 6) return "Dia da semana inválido.";
+    if (!HORA.test(j.inicio) || !HORA.test(j.fim)) return "Use horas no formato 09:00.";
+    if (j.fim <= j.inicio) return `Na ${DIAS[j.diaSemana]}, um intervalo termina antes de começar (${j.inicio} às ${j.fim}).`;
+  }
+  for (let d = 0; d < 7; d++) {
+    const doDia = jornadas.filter((j) => j.diaSemana === d).sort((a, b) => a.inicio.localeCompare(b.inicio));
+    for (let i = 1; i < doDia.length; i++) {
+      if (doDia[i].inicio < doDia[i - 1].fim) return `Na ${DIAS[d]}, os intervalos ${doDia[i - 1].inicio}–${doDia[i - 1].fim} e ${doDia[i].inicio}–${doDia[i].fim} se sobrepõem.`;
+    }
+  }
+  return null;
+}
+
 export const TIPOS_IMAGEM = ["image/jpeg", "image/png", "image/webp"] as const;
 export const TAMANHO_MAX_IMAGEM = 2 * 1024 * 1024;
 
