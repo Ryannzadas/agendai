@@ -40,6 +40,7 @@ export async function criarEstabelecimento(
   const slug = d.slug.trim().toLowerCase();
   const erroSlug = validarSlug(slug);
   if (erroSlug) return { erro: erroSlug };
+  if (await limitar("criar-estabelecimento", u.id, 5, 86_400)) return { erro: "Você criou muitos estabelecimentos hoje. Tente de novo amanhã." };
 
   const { data: e, error } = await db.from("estabelecimentos").insert({ nome, slug }).select("id").single();
   if (error) return { erro: error.code === "23505" ? "Esse link já está em uso. Escolha outro." : "Não deu para criar agora. Tente de novo." };

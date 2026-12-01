@@ -17,7 +17,7 @@ const slug = () => `teste-${Math.random().toString(36).slice(2, 9)}`;
 
 beforeEach(async () => {
   await limpar();
-  await sql`delete from limites where chave like 'convite:%'`;
+  await sql`delete from limites where chave like 'convite:%' or chave like 'criar-estabelecimento:%'`;
 });
 afterAll(async () => {
   await limpar();
@@ -48,6 +48,15 @@ describe("criarEstabelecimento", () => {
     await criarEstabelecimento(db, usuario(await criarUsuario()), { nome: "Primeira", slug: s, atendo: true });
     const r = await criarEstabelecimento(db, usuario(await criarUsuario()), { nome: "Segunda", slug: s, atendo: true });
     expect(r).toEqual({ erro: "Esse link já está em uso. Escolha outro." });
+  });
+
+  test("a mesma conta cria no máximo 5 estabelecimentos por dia", async () => {
+    const dono = usuario(await criarUsuario());
+    await sql`delete from limites where chave = ${`criar-estabelecimento:${dono.id}`}`;
+    const r = [];
+    for (let i = 0; i < 6; i++) r.push(await criarEstabelecimento(db, dono, { nome: `Loja ${i}`, slug: slug(), atendo: true }));
+    expect(r.slice(0, 5).every((x) => "id" in x)).toBe(true);
+    expect(r[5]).toEqual({ erro: "Você criou muitos estabelecimentos hoje. Tente de novo amanhã." });
   });
 
   test("link reservado é recusado", async () => {

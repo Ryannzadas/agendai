@@ -31,6 +31,18 @@ describe("permissões (RLS)", () => {
     }
   });
 
+  test("visitante não lê a equipe (WhatsApp e conta dos profissionais) pela API", async () => {
+    await criarCenario();
+    await expect(comoAnonimo((tx) => tx`select whatsapp, usuario_id from membros`)).rejects.toMatchObject({ code: "42501" });
+  });
+
+  test("usuário logado de fora não lê a equipe de outro estabelecimento", async () => {
+    const c = await criarCenario();
+    const fora = await criarCenario();
+    const r = await comoUsuario(fora.donoId, (tx) => tx`select id from membros where estabelecimento_id = ${c.estabelecimentoId}`);
+    expect(r).toHaveLength(0);
+  });
+
   test("profissional A não vê agendamento do profissional B", async () => {
     const c = await criarCenario();
     const a = await criarMembro(c.estabelecimentoId);
