@@ -12,7 +12,9 @@ export default async function PaginaPublica({ params }: PageProps<"/[slug]">) {
   if (!v) notFound();
 
   // Só o que o navegador precisa: sem os WhatsApps da equipe.
-  const membros = v.membros.map(({ id, nome, fotoUrl }) => ({ id, nome, fotoUrl }));
+  // Quem não faz nenhum serviço não aparece (clicar nele mostraria uma lista vazia).
+  const comServico = new Set(v.servicos.flatMap((s) => s.profissionais));
+  const membros = v.membros.filter((m) => comServico.has(m.id)).map(({ id, nome, fotoUrl }) => ({ id, nome, fotoUrl }));
   const iniciais = v.nome
     .split(/\s+/)
     .filter((p) => p.length > 2)

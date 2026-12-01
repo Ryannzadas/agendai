@@ -13,6 +13,8 @@ test("cliente marca um horário pelo celular e recebe o comprovante", async ({ p
   await page.goto("/teste-e2e");
   await expect(page.getByRole("heading", { name: "Barbearia E2E" })).toBeVisible();
 
+  // A Duda não faz nenhum serviço: não aparece na página.
+  await expect(page.getByRole("button", { name: "Duda" })).toHaveCount(0);
   await page.getByRole("button", { name: "Rafa" }).click();
   await page.getByRole("button", { name: /Corte degradê/ }).click();
   await page.getByRole("button", { name: /^\S{3} \d{1,2}$/ }).nth(1).click(); // amanhã
