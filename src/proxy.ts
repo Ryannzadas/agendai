@@ -1,7 +1,8 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { montarCsp } from "@/lib/csp";
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = montarCsp({
     nonce,
@@ -11,7 +12,29 @@ export function proxy(request: NextRequest) {
   const cabecalhos = new Headers(request.headers);
   cabecalhos.set("x-nonce", nonce);
   cabecalhos.set("Content-Security-Policy", csp);
-  const resposta = NextResponse.next({ request: { headers: cabecalhos } });
+
+  let resposta = NextResponse.next({ request: { headers: cabecalhos } });
+
+  // Renova a sessão do Supabase (cookies) a cada pedido.
+  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll: (lista) => {
+        for (const { name, value } of lista) request.cookies.set(name, value);
+        resposta = NextResponse.next({ request: { headers: cabecalhos } });
+        for (const { name, value, options } of lista) resposta.cookies.set(name, value, options);
+      },
+    },
+  });
+  const { data } = await supabase.auth.getClaims();
+
+  const { pathname, search } = request.nextUrl;
+  if (!data?.claims && (pathname === "/painel" || pathname.startsWith("/painel/"))) {
+    const destino = new URL("/entrar", request.url);
+    destino.searchParams.set("volta", pathname + search);
+    resposta = NextResponse.redirect(destino);
+  }
+
   resposta.headers.set("Content-Security-Policy", csp);
   return resposta;
 }
