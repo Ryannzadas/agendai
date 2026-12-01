@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SeloHydra } from "@/components/marca/SeloHydra";
@@ -5,6 +6,19 @@ import { Logo } from "@/components/marca/Logo";
 import { carregarVitrine } from "@/lib/agenda";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { Fluxo } from "./Fluxo";
+
+export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const v = await carregarVitrine(criarClienteAdmin(), slug);
+  if (!v) return { title: "Agendaí" };
+  const descricao = `Marque seu horário na ${v.nome}${v.endereco ? ` (${v.endereco})` : ""} sem precisar ligar.`;
+  return {
+    title: `${v.nome} · Agende seu horário`,
+    description: descricao,
+    openGraph: { title: v.nome, description: descricao, type: "website", locale: "pt_BR" },
+    robots: v.demo ? { index: false } : undefined,
+  };
+}
 
 export default async function PaginaPublica({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;

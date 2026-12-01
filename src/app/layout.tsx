@@ -10,6 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
   title: "Agendaí",
   description: "Agenda online grátis para barbearias, salões e profissionais: seus clientes marcam sozinhos pelo link.",
 };
