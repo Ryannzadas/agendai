@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
   description: "Agenda online grátis para barbearias, salões e profissionais: seus clientes marcam sozinhos pelo link.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // A CSP usa um nonce novo a cada pedido, então as páginas precisam ser renderizadas na hora.
+  await connection();
   return (
     <html lang="pt-BR" className={`${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
