@@ -9,7 +9,9 @@ export default defineConfig({
   webServer: {
     command: "npm run dev -- -p 3100",
     url: "http://localhost:3100/entrar",
-    reuseExistingServer: true,
+    reuseExistingServer: false,
+    // No teste, o dono de mentira é o admin da plataforma.
+    env: { ADMIN_EMAILS: "e2e-dono@teste.agendai" },
     timeout: 180_000,
   },
 });
