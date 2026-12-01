@@ -1,25 +1,67 @@
 @import "tailwindcss";
 
+/* Agendaí: tokens da direção visual (docs/design.md). A página de cada estabelecimento troca --cor-principal pela cor dele. */
 :root {
-  --background: #ffffff;
-  --foreground: #17120f;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta);
+  --fundo: #ffffff;
+  --tinta: #17120f;
+  --suave: #6b625d;
+  --linha: #ece6e2;
+  --cartao: #ffffff;
+  --pagina: #f7f4f2;
+  --apoio: #ffe9df;
+  --cor-principal: #ff5a1f;
+  --sucesso: #1f9d55;
+  --perigo: #d92d20;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #121010;
-    --foreground: #f6f1ee;
+    --fundo: #121010;
+    --tinta: #f6f1ee;
+    --suave: #b3aaa4;
+    --linha: #2a2523;
+    --cartao: #1a1716;
+    --pagina: #0d0b0b;
+    --apoio: #2a1a12;
   }
 }
 
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-tinta: var(--tinta);
+  --color-suave: var(--suave);
+  --color-linha: var(--linha);
+  --color-cartao: var(--cartao);
+  --color-pagina: var(--pagina);
+  --color-apoio: var(--apoio);
+  --color-principal: var(--cor-principal);
+  --color-sucesso: var(--sucesso);
+  --color-perigo: var(--perigo);
+  --font-sans: var(--font-jakarta);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--fundo);
+  color: var(--tinta);
   font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* Folhinha: serrilhado no topo da folha arrancada. */
+.serrilhado::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 12px;
+  background: radial-gradient(circle at 6px 0, var(--pagina) 5px, transparent 5.5px) 0 0 / 12px 12px repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
