@@ -49,3 +49,23 @@ export async function limpar() {
   await sql`delete from estabelecimentos where slug like 'teste-%'`;
   await sql`delete from auth.users where email like '%@teste.agendai'`;
 }
+
+type Tx = postgres.TransactionSql;
+
+/** Roda fn como um usuário logado (role authenticated + auth.uid()), numa transação. */
+export function comoUsuario<T>(uid: string, fn: (tx: Tx) => Promise<T>): Promise<T> {
+  return sql.begin(async (tx) => {
+    await tx`select set_config('request.jwt.claims', ${JSON.stringify({ sub: uid, role: "authenticated" })}, true)`;
+    await tx`set local role authenticated`;
+    return fn(tx);
+  }) as Promise<T>;
+}
+
+/** Roda fn como visitante sem login (role anon). */
+export function comoAnonimo<T>(fn: (tx: Tx) => Promise<T>): Promise<T> {
+  return sql.begin(async (tx) => {
+    await tx`select set_config('request.jwt.claims', ${JSON.stringify({ role: "anon" })}, true)`;
+    await tx`set local role anon`;
+    return fn(tx);
+  }) as Promise<T>;
+}
