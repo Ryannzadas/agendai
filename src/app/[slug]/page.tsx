@@ -40,6 +40,11 @@ export default async function PaginaPublica({ params }: PageProps<"/[slug]">) {
         </div>
       </header>
 
+      {v.demo && (
+        <p className="bg-tinta px-4 py-2 text-center text-xs font-bold text-fundo">
+          Demonstração do Agendaí: estabelecimento fictício. Pode marcar à vontade, nada é enviado.
+        </p>
+      )}
       <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-4 pb-32">
         {v.servicos.length === 0 ? (
           <p className="rounded-2xl border border-linha bg-cartao p-6 text-center text-suave">Este estabelecimento ainda está montando a agenda. Volte em breve!</p>

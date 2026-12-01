@@ -41,6 +41,9 @@ export default async function Painel({ searchParams }: PageProps<"/painel">) {
           <CriarEstabelecimento />
         )}
         <p className="text-sm text-suave">Foi convidado por um estabelecimento? Abra o link de convite que o dono te mandou.</p>
+        <Link href="/demo" target="_blank" className="text-sm font-bold text-principal">
+          Ver como o cliente vê (demonstração) ↗
+        </Link>
       </section>
     </main>
   );

@@ -120,7 +120,7 @@ export function Fluxo({ slug, nome, fuso, diasAFrente, demo, membros, servicos }
     <motion.div layout transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }} className="flex flex-col gap-5 rounded-3xl border border-linha bg-fundo p-4">
       <section>
         <h2 className="mb-2 text-xs font-extrabold tracking-wide text-suave">PROFISSIONAL</h2>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+        <div className={`grid gap-2 ${membros.length + (membros.length > 1 ? 1 : 0) <= 4 ? "grid-cols-4" : "grid-cols-3 sm:grid-cols-4"}`}>
           {membros.length > 1 && (
             <button onClick={() => (setMembroId(QUALQUER), setServicoId(null), limparHorario())} aria-pressed={membroId === QUALQUER} className="flex flex-col items-center gap-1.5 rounded-2xl border border-linha bg-cartao p-2 text-xs font-bold aria-pressed:border-principal aria-pressed:bg-apoio">
               <div className="grid aspect-square w-full place-items-center rounded-xl bg-pagina text-2xl">✦</div>
