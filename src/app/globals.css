@@ -57,6 +57,30 @@ body {
   background: radial-gradient(circle at 6px 0, var(--pagina) 5px, transparent 5.5px) 0 0 / 12px 12px repeat-x;
 }
 
+/* A folha cai da folhinha (confirmação). */
+@keyframes cai {
+  0% {
+    transform: translateY(-14px) rotate(-3deg);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Dígitos girando no tambor (transitions.dev, Number pop-in). */
+@keyframes tambor {
+  from {
+    transform: translateY(100%) rotateX(-60deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
