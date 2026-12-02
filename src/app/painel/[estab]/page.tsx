@@ -31,7 +31,7 @@ export default async function Inicio({ params }: PageProps<"/painel/[estab]">) {
         ))}
       </ol>
       <p className="text-suave">
-        Seu link: <a className="font-bold text-principal" href={`/${e.slug}`} target="_blank">agendai.vercel.app/{e.slug}</a>
+        Seu link: <a className="font-bold text-principal" href={`/${e.slug}`} target="_blank">agendai-br.vercel.app/{e.slug}</a>
       </p>
       <Link href={`/painel/${e.id}/agenda`} className="font-bold underline">
         Ir para a agenda

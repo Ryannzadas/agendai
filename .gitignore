@@ -50,3 +50,6 @@ next-env.d.ts
 
 # ids do teste ponta a ponta
 tests/e2e/.ids.json
+
+.vercel
+.env*

@@ -56,7 +56,7 @@ export function CriarEstabelecimento() {
           setMexeuSlug(true);
           setSlug(paraSlug(e.target.value));
         }}
-        dica={`agendai.vercel.app/${slug || "seu-link"}`}
+        dica={`agendai-br.vercel.app/${slug || "seu-link"}`}
       />
       <label className="flex items-center gap-3 text-sm font-bold">
         <input type="checkbox" checked={atendo} onChange={(e) => setAtendo(e.target.checked)} className="h-5 w-5 accent-[var(--cor-principal)]" />

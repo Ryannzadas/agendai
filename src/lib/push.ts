@@ -13,7 +13,7 @@ function enviarDeVerdade(): Enviar | null {
   const publica = process.env.VAPID_PUBLIC_KEY;
   const privada = process.env.VAPID_PRIVATE_KEY;
   if (!publica || !privada) return null;
-  webpush.setVapidDetails(process.env.SITE_URL ?? "https://agendai.vercel.app", publica, privada);
+  webpush.setVapidDetails(process.env.SITE_URL ?? "https://agendai-br.vercel.app", publica, privada);
   return async (inscricao, carga) => {
     await webpush.sendNotification(inscricao, carga, { TTL: 3600, urgency: "high" });
   };
