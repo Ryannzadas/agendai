@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { corrigirTema, corSobre, escurecer, razaoContraste } from "@/lib/clima/contraste";
+import { clarear, corrigirTema, corSobre, ehEscuro, escurecer, razaoContraste } from "@/lib/clima/contraste";
 import { type Tema, temaEsquema } from "@/lib/clima/tipos";
 
 const base: Tema = {
@@ -41,6 +41,19 @@ describe("contraste", () => {
     const e = escurecer({ ...base, cores: { ...base.cores, texto: "#2b1d14", fundo: "#f6efe6" } });
     expect(razaoContraste(e.cores.fundo, "#000000")).toBeLessThan(1.6);
     expect(razaoContraste(e.cores.texto, e.cores.fundo)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe("clarear e ehEscuro", () => {
+  const escuro: Tema = { ...base, cores: { ...base.cores, fundo: "#141414", texto: "#ececec" } };
+  test("clarear gera fundo claro e continua legível", () => {
+    const c = clarear(escuro);
+    expect(ehEscuro(c)).toBe(false);
+    expect(razaoContraste(c.cores.texto, c.cores.fundo)).toBeGreaterThanOrEqual(4.5);
+  });
+  test("ehEscuro reconhece fundo escuro", () => {
+    expect(ehEscuro(escuro)).toBe(true);
+    expect(ehEscuro(base)).toBe(false);
   });
 });
 

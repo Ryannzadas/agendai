@@ -44,7 +44,13 @@ export default async function preparar() {
     const [stm] = await sql`insert into servicos (estabelecimento_id, nome, preco_centavos, duracao_min) values (${et.id}, 'Tatuagem pequena', 20000, 60) returning id`;
     await sql`insert into servico_profissional (servico_id, membro_id) values (${stm.id}, ${mt.id})`;
 
-    writeFileSync("tests/e2e/.ids.json", JSON.stringify({ estabId: e.id, donoId, profId, amanha }));
+    // Estabelecimento só para o teste da seção "Clima da sua página".
+    await sql`delete from estabelecimentos where slug = 'teste-e2e-clima'`;
+    const [ec] = await sql`insert into estabelecimentos (slug, nome) values ('teste-e2e-clima', 'Barbearia Clima') returning id`;
+    await sql`insert into membros (estabelecimento_id, usuario_id, papel, atende, nome_exibicao) values (${ec.id}, ${donoId}, 'dono', true, 'Rafa')`;
+    await sql`delete from limites where chave like 'clima:%'`;
+
+    writeFileSync("tests/e2e/.ids.json", JSON.stringify({ estabId: e.id, donoId, profId, amanha, climaId: ec.id }));
   } finally {
     await sql.end();
   }

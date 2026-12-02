@@ -20,6 +20,7 @@ export type Estabelecimento = {
   dias_a_frente: number;
   ativo: boolean;
   demo: boolean;
+  tema: unknown;
 };
 
 /** Estabelecimentos do usuário logado (a RLS só devolve os dele). */

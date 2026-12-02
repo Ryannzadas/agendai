@@ -65,6 +65,16 @@ export function corrigirTema(t: Tema): Tema {
   return texto === t.cores.texto ? t : { ...t, cores: { ...t.cores, texto } };
 }
 
+/** Fundo escuro (o texto precisa ser claro). */
+export const ehEscuro = (t: Tema) => luminancia(t.cores.fundo) < 0.18;
+
+/** Versão clara de um tema escuro: fundo bem claro puxado do texto; o texto vira o fundo escuro original. */
+export function clarear(t: Tema): Tema {
+  const [h, s] = hexHsl(t.cores.texto);
+  const fundo = hslHex([h, Math.min(s, 0.25), 0.96]);
+  return corrigirTema({ ...t, cores: { ...t.cores, fundo, texto: t.cores.fundo } });
+}
+
 /** Versão escura: fundo bem escuro puxado do texto; o texto vira o fundo claro original. */
 export function escurecer(t: Tema): Tema {
   const [h, s] = hexHsl(t.cores.texto);
