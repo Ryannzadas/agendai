@@ -55,7 +55,7 @@ export function FaixaDias({ dias, escolhido, aoEscolher }: { dias: Dia[]; escolh
             aria-label={`${d.semana} ${d.numero}`}
             className="group w-14 shrink-0 overflow-hidden rounded-xl border border-linha bg-cartao text-center aria-pressed:border-principal"
           >
-            <span className="block bg-linha py-0.5 text-[10px] font-extrabold tracking-wider group-aria-pressed:bg-principal group-aria-pressed:text-white">{d.semana}</span>
+            <span className="block bg-linha py-0.5 text-[10px] font-extrabold tracking-wider group-aria-pressed:bg-principal group-aria-pressed:text-sobre-principal">{d.semana}</span>
             <b className="block pt-0.5 pb-1 text-xl tabular-nums">{d.numero}</b>
           </button>
         ))}

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { type Tema, temaEsquema } from "./clima/tipos";
 import { cancelarEsquema } from "./esquemas";
 import type { Resultado, Usuario } from "./nucleo/estabelecimentos";
 import { papelNo } from "./nucleo/estabelecimentos";
@@ -18,6 +19,7 @@ export type Comprovante = {
   estabelecimento: string;
   slug: string;
   cor: string;
+  tema: Tema | null;
   profissional: string;
   servico: string;
   precoCentavos: number;
@@ -28,7 +30,7 @@ export type Comprovante = {
   passou: boolean;
 };
 
-const SELECAO = "id, status, inicio, fim, membro_id, estabelecimento_id, servico_nome, preco_centavos, cliente_nome, cliente_telefone, estabelecimentos(nome, slug, cor, fuso, aviso, whatsapp, demo), membros(nome_exibicao, whatsapp)";
+const SELECAO = "id, status, inicio, fim, membro_id, estabelecimento_id, servico_nome, preco_centavos, cliente_nome, cliente_telefone, estabelecimentos(nome, slug, cor, tema, fuso, aviso, whatsapp, demo), membros(nome_exibicao, whatsapp)";
 
 type Linha = {
   id: string;
@@ -41,7 +43,7 @@ type Linha = {
   preco_centavos: number;
   cliente_nome: string;
   cliente_telefone: string;
-  estabelecimentos: { nome: string; slug: string; cor: string; fuso: string; aviso: string | null; whatsapp: string | null; demo: boolean };
+  estabelecimentos: { nome: string; slug: string; cor: string; tema: unknown; fuso: string; aviso: string | null; whatsapp: string | null; demo: boolean };
   membros: { nome_exibicao: string; whatsapp: string | null };
 };
 
@@ -76,6 +78,7 @@ export async function buscarComprovante(db: Db, token: string, siteUrl: string, 
     estabelecimento: e.nome,
     slug: e.slug,
     cor: e.cor,
+    tema: e.tema ? (temaEsquema.safeParse(e.tema).data ?? null) : null,
     profissional: a.membros.nome_exibicao,
     servico: a.servico_nome,
     precoCentavos: a.preco_centavos,

@@ -38,6 +38,11 @@ describe("montarCsp", () => {
     expect(csp).toContain("img-src 'self' data: blob: https://proj.supabase.co");
     expect(csp).toContain("connect-src 'self' https://proj.supabase.co wss://proj.supabase.co");
   });
+  test("libera o Google Fonts só para estilos e fontes", () => {
+    expect(csp).toMatch(/style-src [^;]*https:\/\/fonts\.googleapis\.com/);
+    expect(csp).toMatch(/font-src [^;]*https:\/\/fonts\.gstatic\.com/);
+    expect(csp).not.toMatch(/script-src [^;]*googleapis/);
+  });
   test("bloqueia ser aberto dentro de outro site e plugins", () => {
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");

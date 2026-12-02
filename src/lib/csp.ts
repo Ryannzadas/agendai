@@ -6,9 +6,10 @@ export function montarCsp({ nonce, supabaseUrl, dev }: { nonce: string; supabase
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
     // 'unsafe-inline' em estilos: animações (Motion) e o Next escrevem style="..." no HTML; scripts continuam travados.
-    "style-src 'self' 'unsafe-inline'",
+    // Google Fonts: só para as fontes do "clima da página" de cada estabelecimento.
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     `img-src 'self' data: blob: ${supa}`,
-    "font-src 'self'",
+    "font-src 'self' https://fonts.gstatic.com",
     `connect-src 'self' ${supa} ${ws}`,
     "worker-src 'self'",
     "manifest-src 'self'",

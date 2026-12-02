@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { type Tema, temaEsquema } from "./clima/tipos";
 import { agendarEsquema } from "./esquemas";
 import { hojeNoFuso, horariosLivres, type Intervalo, type Jornada, localParaUtc } from "./horarios";
 import { limitar, travado } from "./seguranca";
@@ -27,6 +28,8 @@ export type Vitrine = {
   antecedenciaMin: number;
   diasAFrente: number;
   demo: boolean;
+  /** Clima da página escolhido pelo dono (null = visual padrão do Agendaí). */
+  tema: Tema | null;
   membros: MembroVitrine[];
   servicos: ServicoVitrine[];
 };
@@ -55,6 +58,7 @@ export async function carregarVitrine(db: Db, slug: string): Promise<Vitrine | n
     antecedenciaMin: e.antecedencia_min,
     diasAFrente: e.dias_a_frente,
     demo: e.demo,
+    tema: e.tema ? (temaEsquema.safeParse(e.tema).data ?? null) : null,
     membros: (membros ?? []).map((m) => ({ id: m.id, nome: m.nome_exibicao, fotoUrl: m.foto_url, whatsapp: m.whatsapp })),
     servicos: (servicos ?? [])
       .map((s) => ({

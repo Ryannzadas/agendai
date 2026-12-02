@@ -32,6 +32,18 @@ export default async function preparar() {
       values (${e.id}, ${m.id}, ${s.id}, 'Corte degradê', 3000, 30, 'Maria Painel', '5581911112222',
         (${amanha}::date + time '09:00') at time zone 'America/Sao_Paulo', (${amanha}::date + time '09:30') at time zone 'America/Sao_Paulo', ${`e2e-${Date.now()}`})`;
 
+    // Estabelecimento com clima (tema escuro de tatuagem) para o teste do tema.
+    await sql`delete from estabelecimentos where slug = 'teste-e2e-tema'`;
+    const tema = {
+      nome: "Tatuagem",
+      cores: { fundo: "#141414", texto: "#ececec", principal: "#c8102e", apoio: "#262626", destaque: "#e3b23c" },
+      fontes: { titulo: "Oswald", texto: "Work Sans" },
+    };
+    const [et] = await sql`insert into estabelecimentos (slug, nome, tema, cor) values ('teste-e2e-tema', 'Estúdio Tema', ${sql.json(tema)}, '#c8102e') returning id`;
+    const [mt] = await sql`insert into membros (estabelecimento_id, usuario_id, papel, atende, nome_exibicao) values (${et.id}, ${donoId}, 'dono', true, 'Rafa') returning id`;
+    const [stm] = await sql`insert into servicos (estabelecimento_id, nome, preco_centavos, duracao_min) values (${et.id}, 'Tatuagem pequena', 20000, 60) returning id`;
+    await sql`insert into servico_profissional (servico_id, membro_id) values (${stm.id}, ${mt.id})`;
+
     writeFileSync("tests/e2e/.ids.json", JSON.stringify({ estabId: e.id, donoId, profId, amanha }));
   } finally {
     await sql.end();

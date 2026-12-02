@@ -10,6 +10,9 @@
   --pagina: #f7f4f2;
   --apoio: #ffe9df;
   --cor-principal: #ff5a1f;
+  --sobre-principal: #ffffff;
+  --destaque: #ff5a1f;
+  --sobre-destaque: #ffffff;
   --sucesso: #1f9d55;
   --perigo: #d92d20;
 }
@@ -35,6 +38,10 @@
   --color-pagina: var(--pagina);
   --color-apoio: var(--apoio);
   --color-principal: var(--cor-principal);
+  --color-sobre-principal: var(--sobre-principal);
+  --color-destaque: var(--destaque);
+  --color-sobre-destaque: var(--sobre-destaque);
+  --font-titulo: var(--fonte-titulo, var(--font-jakarta));
   --color-sucesso: var(--sucesso);
   --color-perigo: var(--perigo);
   --font-sans: var(--font-jakarta);

@@ -103,7 +103,7 @@ export function Fluxo({ slug, nome, fuso, diasAFrente, demo, membros, servicos }
         </p>
         <Folhinha animar d={{ inicio: hora, fuso, profissional: membroId === QUALQUER ? "Primeiro disponível" : feito.profissional, servico: servico.nome, precoCentavos: servico.precoCentavos, estabelecimento: nome }} />
         {feito.whatsapp ? (
-          <a href={feito.whatsapp} className="inline-flex h-12 items-center justify-center rounded-full bg-principal font-extrabold text-white">
+          <a href={feito.whatsapp} className="inline-flex h-12 items-center justify-center rounded-full bg-principal font-extrabold text-sobre-principal">
             Enviar comprovante no WhatsApp
           </a>
         ) : demo ? (

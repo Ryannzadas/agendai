@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { carregarVitrine } from "@/lib/agenda";
+import { corSobre } from "@/lib/clima/contraste";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 
 export const size = { width: 1200, height: 630 };
@@ -24,14 +25,16 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
   const { slug } = await params;
   const v = await carregarVitrine(criarClienteAdmin(), slug);
   const nome = v?.nome ?? "Agendaí";
-  const cor = v?.cor ?? "#ff5a1f";
+  const cor = v?.tema?.cores.principal ?? v?.cor ?? "#ff5a1f";
+  const fundo = v?.tema?.cores.fundo ?? "#f7f4f2";
+  const tinta = v?.tema?.cores.texto ?? "#17120f";
   const jakarta = await fonte();
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#f7f4f2", padding: 56, gap: 48, alignItems: "center", fontFamily: jakarta ? "Jakarta" : "sans-serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: fundo, padding: 56, gap: 48, alignItems: "center", fontFamily: jakarta ? "Jakarta" : "sans-serif" }}>
         <div style={{ display: "flex", flexDirection: "column", width: 380, height: 470, background: "#ffffff", borderRadius: 24, boxShadow: "0 20px 40px -20px #17120f80", overflow: "hidden" }}>
-          <div style={{ display: "flex", justifyContent: "center", background: cor, color: "#fff", fontSize: 30, fontWeight: 800, letterSpacing: 3, padding: "22px 0 14px" }}>AGENDA</div>
+          <div style={{ display: "flex", justifyContent: "center", background: cor, color: corSobre(cor), fontSize: 30, fontWeight: 800, letterSpacing: 3, padding: "22px 0 14px" }}>AGENDA</div>
           <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center" }}>
             <svg width="190" height="190" viewBox="0 0 100 100">
               <path d="M18 52 L42 74 L84 28" fill="none" stroke="#17120f" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
@@ -40,7 +43,7 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
           <div style={{ display: "flex", justifyContent: "center", paddingBottom: 30, fontSize: 28, fontWeight: 800, color: cor, letterSpacing: 3 }}>HORÁRIO MARCADO</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 24 }}>
-          <div style={{ fontSize: nome.length > 24 ? 64 : 80, fontWeight: 800, color: "#17120f", lineHeight: 1.05, letterSpacing: -2 }}>{nome}</div>
+          <div style={{ fontSize: nome.length > 24 ? 64 : 80, fontWeight: 800, color: tinta, lineHeight: 1.05, letterSpacing: -2 }}>{nome}</div>
           <div style={{ fontSize: 40, color: "#6b625d" }}>Agende seu horário em poucos toques</div>
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 24 }}>
             <svg width="56" height="56" viewBox="0 0 100 100">

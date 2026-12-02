@@ -4,7 +4,7 @@ const junta = (...c: (string | false | undefined)[]) => c.filter(Boolean).join("
 
 type Variante = "principal" | "escuro" | "contorno" | "texto";
 const VARIANTES: Record<Variante, string> = {
-  principal: "bg-principal text-white",
+  principal: "bg-principal text-sobre-principal",
   escuro: "bg-tinta text-fundo",
   contorno: "border border-linha bg-cartao text-tinta",
   texto: "text-suave underline underline-offset-4",
