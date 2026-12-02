@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
+import { FaixaDias } from "@/components/FaixaDias";
 import { Folhinha } from "@/components/Folhinha";
 import { Aviso, Botao, Campo } from "@/components/ui";
 import { formatarPreco } from "@/lib/whatsapp";
@@ -158,14 +159,7 @@ export function Fluxo({ slug, nome, fuso, diasAFrente, demo, membros, servicos }
         {servico && (
           <motion.section key="horario" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
             <h2 className="mb-2 text-xs font-extrabold tracking-wide text-suave">DIA</h2>
-            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-              {dias.map((d) => (
-                <button key={d.iso} onClick={() => (setDia(d.iso), limparHorario())} aria-pressed={dia === d.iso} aria-label={`${d.semana} ${d.numero}`} className="group w-14 shrink-0 overflow-hidden rounded-xl border border-linha bg-cartao text-center aria-pressed:border-principal">
-                  <span className="block bg-linha py-0.5 text-[10px] font-extrabold tracking-wider group-aria-pressed:bg-principal group-aria-pressed:text-white">{d.semana}</span>
-                  <b className="block pt-0.5 pb-1 text-xl tabular-nums">{d.numero}</b>
-                </button>
-              ))}
-            </div>
+            <FaixaDias dias={dias} escolhido={dia} aoEscolher={(iso) => (setDia(iso), limparHorario())} />
             <h2 className="mt-4 mb-2 text-xs font-extrabold tracking-wide text-suave">HORÁRIO</h2>
             {horarios === null ? (
               <p className="text-sm text-suave">Carregando horários…</p>
