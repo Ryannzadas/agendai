@@ -37,6 +37,8 @@ test("tela de avisos registra o service worker sem erro de CSP", async ({ contex
 test("profissional não abre as telas do dono", async ({ context, page, baseURL }) => {
   const { estabId, profId } = ids();
   await entrarComo(context, profId, baseURL!);
-  const r = await page.goto(`/painel/${estabId}/servicos`);
-  expect(r?.status()).toBe(404);
+  // Com a tela de carregamento o código pode ser 200 (resposta em partes); o que importa é o conteúdo do dono não aparecer.
+  await page.goto(`/painel/${estabId}/servicos`);
+  await expect(page.getByRole("heading", { name: "Página não encontrada" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "+ Novo serviço" })).toHaveCount(0);
 });
