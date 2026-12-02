@@ -30,9 +30,9 @@ export default async function LayoutPainel({ children, params }: LayoutProps<"/p
         </Link>
         <div className="mb-2 truncate text-sm font-bold text-suave">{e.nome}</div>
         <MenuPainel itens={itens} />
-        <a href={`/${e.slug}`} target="_blank" className="mt-3 text-sm font-bold text-principal">
-          Ver minha página ↗
-        </a>
+        <Link href={`/${e.slug}`} className="mt-3 text-sm font-bold text-principal">
+          Ver minha página →
+        </Link>
       </aside>
       <main className="flex-1 px-4 py-6 md:px-8">{children}</main>
     </div>

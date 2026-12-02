@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SeloHydra } from "@/components/marca/SeloHydra";
 import { Logo } from "@/components/marca/Logo";
 import { carregarVitrine } from "@/lib/agenda";
+import { usuarioAtual } from "@/lib/sessao";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { Fluxo } from "./Fluxo";
 
@@ -25,6 +26,10 @@ export default async function PaginaPublica({ params }: PageProps<"/[slug]">) {
   const v = await carregarVitrine(criarClienteAdmin(), slug);
   if (!v) notFound();
 
+  // Quem é da equipe deste estabelecimento ganha o atalho de volta ao painel (o cliente não vê).
+  const u = await usuarioAtual();
+  const daEquipe = u ? (await criarClienteAdmin().from("membros").select("id").eq("estabelecimento_id", v.id).eq("usuario_id", u.id).eq("ativo", true).maybeSingle()).data : null;
+
   // Só o que o navegador precisa: sem os WhatsApps da equipe.
   // Quem não faz nenhum serviço não aparece (clicar nele mostraria uma lista vazia).
   const comServico = new Set(v.servicos.flatMap((s) => s.profissionais));
@@ -38,6 +43,11 @@ export default async function PaginaPublica({ params }: PageProps<"/[slug]">) {
 
   return (
     <div className="flex min-h-full flex-1 flex-col bg-pagina" style={{ "--cor-principal": v.cor } as React.CSSProperties}>
+      {daEquipe && (
+        <Link href={`/painel/${v.id}`} className="block bg-principal px-4 py-2 text-center text-sm font-extrabold text-white">
+          ← Voltar ao painel
+        </Link>
+      )}
       <header className="relative h-44 bg-tinta bg-cover bg-center sm:h-56" style={v.capaUrl ? { backgroundImage: `url(${v.capaUrl})` } : undefined}>
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/70" />
         <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-xl items-center gap-3 px-4 pb-4 text-white">

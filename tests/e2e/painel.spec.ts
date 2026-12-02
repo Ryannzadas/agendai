@@ -24,6 +24,22 @@ test("o menu lateral marca a tela aberta", async ({ context, page, baseURL }) =>
   await expect(menu.getByRole("link", { name: "Agenda" })).not.toHaveAttribute("aria-current", "page");
 });
 
+test("'Ver minha página' abre na mesma aba e tem como voltar ao painel", async ({ context, page, baseURL }) => {
+  const { estabId, donoId } = ids();
+  await entrarComo(context, donoId, baseURL!);
+  await page.goto(`/painel/${estabId}/agenda`);
+  await page.getByRole("link", { name: /Ver minha página/ }).click();
+  await expect(page).toHaveURL(/\/teste-e2e$/);
+  await page.getByRole("link", { name: /Voltar ao painel/ }).click();
+  await expect(page).toHaveURL(new RegExp(`/painel/${estabId}`));
+});
+
+test("visitante não vê o 'Voltar ao painel'", async ({ page }) => {
+  await page.goto("/teste-e2e");
+  await expect(page.getByRole("heading", { name: "Barbearia E2E" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Voltar ao painel/ })).toHaveCount(0);
+});
+
 test("profissional não vê o agendamento de outro", async ({ context, page, baseURL }) => {
   const { estabId, profId, amanha } = ids();
   await entrarComo(context, profId, baseURL!);
