@@ -13,6 +13,17 @@ test("dono vê o agendamento da equipe na agenda do dia", async ({ context, page
   await expect(page.getByText("09:00").first()).toBeVisible();
 });
 
+test("o menu lateral marca a tela aberta", async ({ context, page, baseURL }) => {
+  const { estabId, donoId } = ids();
+  await entrarComo(context, donoId, baseURL!);
+  await page.goto(`/painel/${estabId}/agenda`);
+  const menu = page.getByRole("navigation", { name: "Menu do painel" });
+  await expect(menu.getByRole("link", { name: "Agenda" })).toHaveAttribute("aria-current", "page");
+  await menu.getByRole("link", { name: "Serviços" }).click();
+  await expect(menu.getByRole("link", { name: "Serviços" })).toHaveAttribute("aria-current", "page");
+  await expect(menu.getByRole("link", { name: "Agenda" })).not.toHaveAttribute("aria-current", "page");
+});
+
 test("profissional não vê o agendamento de outro", async ({ context, page, baseURL }) => {
   const { estabId, profId, amanha } = ids();
   await entrarComo(context, profId, baseURL!);
