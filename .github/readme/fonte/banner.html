@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1280px; height: 420px; background: #17120f; font-family: "Plus Jakarta Sans", sans-serif; overflow: hidden; }
+  .capa { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 520px; }
+  .titulo { padding: 64px 0 0 72px; color: #f6f1ee; display: flex; flex-direction: column; gap: 22px; }
+  .marca { display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 76px; letter-spacing: -0.04em; line-height: 1; }
+  .marca svg { width: 84px; height: 84px; }
+  .marca em { color: #ff5a1f; font-style: normal; }
+  .frase { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; max-width: 560px; }
+  .sub { font-size: 19px; color: #b3aaa4; font-weight: 500; max-width: 560px; line-height: 1.45; }
+  .selo { margin-top: 6px; display: inline-flex; gap: 10px; }
+  .selo span { border: 1px solid #3a322e; color: #f6f1ee; font-size: 15px; font-weight: 800; padding: 7px 14px; border-radius: 99px; }
+  /* A página da caderneta */
+  .folha { position: relative; margin: 34px 40px 0 0; background: #fffdf8; border-radius: 6px 6px 0 0; transform: rotate(2.5deg); box-shadow: 0 30px 60px -20px #000; height: 440px;
+    background-image: repeating-linear-gradient(#fffdf8 0 37px, #c9dcf0 37px 38px); padding: 22px 26px 0 86px; }
+  .folha::before { content: ""; position: absolute; left: 64px; top: 0; bottom: 0; width: 2px; background: #ef8a8a; }
+  .furos { position: absolute; left: 22px; top: 40px; display: flex; flex-direction: column; gap: 92px; }
+  .furos i { width: 18px; height: 18px; border-radius: 50%; background: #17120f; display: block; }
+  .dia { font-family: "Caveat", cursive; font-size: 36px; color: #1d2b6b; font-weight: 700; height: 38px; line-height: 38px; }
+  .linha { font-family: "Caveat", cursive; font-size: 30px; color: #1d2b6b; height: 38px; line-height: 40px; display: flex; gap: 14px; white-space: nowrap; }
+  .linha b { width: 62px; font-weight: 700; }
+  .linha s { color: #8a93b8; }
+  .feito { position: absolute; right: 44px; top: 352px; transform: rotate(-8deg); border: 3px solid #ff5a1f; color: #ff5a1f; font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 800; font-size: 20px; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 8px; background: #fffdf8e6; }
+</style>
+</head>
+<body>
+  <div class="capa">
+    <div class="titulo">
+      <div class="marca">
+        <svg viewBox="0 0 100 100"><path d="M24 20H76A14 14 0 0 1 90 34V66A14 14 0 0 1 76 80H42L24 94V80A14 14 0 0 1 10 66V34A14 14 0 0 1 24 20Z" fill="#ff5a1f"/><rect x="28" y="8" width="9" height="20" rx="4.5" fill="#ff5a1f"/><rect x="63" y="8" width="9" height="20" rx="4.5" fill="#ff5a1f"/><rect x="24" y="38" width="13" height="11" rx="3" fill="#fff" fill-opacity=".55"/><rect x="43" y="38" width="13" height="11" rx="3" fill="#fff" fill-opacity=".55"/><rect x="62" y="38" width="13" height="11" rx="3" fill="#17120f"/><rect x="24" y="55" width="13" height="11" rx="3" fill="#fff" fill-opacity=".55"/><rect x="43" y="55" width="13" height="11" rx="3" fill="#fff" fill-opacity=".55"/><rect x="62" y="55" width="13" height="11" rx="3" fill="#fff" fill-opacity=".55"/></svg>
+        <span>agenda<em>í</em></span>
+      </div>
+      <div class="frase">A caderneta do barbeiro virou um link.</div>
+      <div class="sub">O cliente escolhe profissional, dia e horário sozinho. O comprovante chega no WhatsApp e o celular apita a cada horário novo.</div>
+      <div class="selo"><span>Grátis</span><span>Equipe inteira</span><span>Sem horário duplicado</span></div>
+    </div>
+    <div class="folha">
+      <div class="furos"><i></i><i></i><i></i><i></i></div>
+      <div class="dia">Quinta, 3 de dezembro</div>
+      <div class="linha"><b>09:00</b> Lucas · degradê · Rafa</div>
+      <div class="linha"><b>09:30</b> Marcos · barba · Duda</div>
+      <div class="linha"><b>10:00</b> <s>João · social · Antônio</s></div>
+      <div class="linha"><b>10:30</b> Ana · degradê · Rafa</div>
+      <div class="linha"><b>11:00</b> Caio · corte + barba</div>
+      <div class="linha"><b>14:00</b> Rafael · degradê · Duda</div>
+      <div class="linha"><b>15:30</b> Pedro · barba · Rafa</div>
+      <div class="feito">AGORA NO LINK</div>
+    </div>
+  </div>
+</body>
+</html>

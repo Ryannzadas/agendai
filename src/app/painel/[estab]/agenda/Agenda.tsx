@@ -55,7 +55,7 @@ export function Agenda({ estabId, fuso, dias, grupos, mostrarProfissional }: Pro
                     <div key={it.id} className="contents">
                       <div className={`pt-3 text-xl font-extrabold tabular-nums ${cancelado ? "text-suave line-through" : ""}`}>{hora(it.inicio)}</div>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-linha py-3">
-                        <div className="min-w-0 flex-1">
+                        <div className="min-w-0 flex-1 basis-full sm:basis-auto">
                           <b className={cancelado ? "text-suave" : ""}>{it.cliente}</b>
                           <span className="block text-sm text-suave">
                             {it.servico} · {formatarTelefone(it.telefone)}
