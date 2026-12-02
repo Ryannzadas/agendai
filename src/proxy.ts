@@ -3,6 +3,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { montarCsp } from "@/lib/csp";
 
 export async function proxy(request: NextRequest) {
+  // Se o Supabase devolver o código de login na página inicial (Site URL), completa o login no /auth/callback.
+  const codigo = request.nextUrl.searchParams.get("code");
+  if (request.nextUrl.pathname === "/" && codigo) {
+    const destino = new URL("/auth/callback", request.url);
+    destino.searchParams.set("code", codigo);
+    destino.searchParams.set("volta", "/painel");
+    return NextResponse.redirect(destino);
+  }
+
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = montarCsp({
     nonce,
