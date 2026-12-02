@@ -1,5 +1,6 @@
 import "server-only";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { exigirUsuario } from "./sessao";
 import { criarClienteServidor } from "./supabase/server";
 
@@ -34,8 +35,11 @@ export async function meusEstabelecimentos() {
   return { usuario: u, lista: (data ?? []) as unknown as Linha[] };
 }
 
-/** Contexto de uma página do painel: quem é, que papel tem e o estabelecimento. 404 se não for da equipe. */
-export async function contextoPainel(estabId: string) {
+/**
+ * Contexto de uma página do painel: quem é, que papel tem e o estabelecimento. 404 se não for da equipe.
+ * Com cache(): o layout e a página usam a mesma consulta no mesmo pedido.
+ */
+export const contextoPainel = cache(async (estabId: string) => {
   const u = await exigirUsuario(`/painel/${estabId}`);
   if (!/^[0-9a-f-]{36}$/.test(estabId)) notFound();
   const db = await criarClienteServidor();
@@ -45,4 +49,4 @@ export async function contextoPainel(estabId: string) {
   ]);
   if (!membro || !estab) notFound();
   return { usuario: u, db, membro, estab: estab as Estabelecimento, ehDono: membro.papel === "dono" };
-}
+});
