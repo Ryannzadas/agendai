@@ -12,6 +12,7 @@ async function abrirDias(page: import("@playwright/test").Page) {
   // Espera os horários carregarem e o cartão terminar de crescer (Card resize) antes de medir a posição da faixa.
   await expect(page.getByText("Carregando horários…")).toHaveCount(0);
   await page.waitForTimeout(600);
+  await faixa.scrollIntoViewIfNeeded();
   return faixa;
 }
 
