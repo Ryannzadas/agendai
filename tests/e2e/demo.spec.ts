@@ -21,7 +21,8 @@ test("demonstração: marca um horário sem abrir o WhatsApp", async ({ page }) 
     }
   }
   await page.getByLabel("Nome").fill("Visitante");
-  await page.getByLabel("WhatsApp").fill("(81) 90000-0000");
+  // Telefone diferente a cada rodada: o limite de 3 horários futuros por telefone vale também na demo.
+  await page.getByLabel("WhatsApp").fill(`(81) 9${String(Date.now()).slice(-8)}`);
   await page.getByRole("button", { name: "Confirmar" }).click();
 
   await expect(page.getByText("Horário marcado!")).toBeVisible();
