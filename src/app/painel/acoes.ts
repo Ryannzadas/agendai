@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import type { Tema } from "@/lib/clima/tipos";
 import { cancelarPeloPainel as cancelarAgendamento } from "@/lib/comprovante";
+import { aplicarTema, gerarTema, type PedidoTema } from "@/lib/nucleo/tema";
 import * as equipe from "@/lib/nucleo/equipe";
 import * as nucleo from "@/lib/nucleo/estabelecimentos";
 import { papelNo } from "@/lib/nucleo/estabelecimentos";
@@ -123,6 +125,22 @@ export async function salvarAvisosEquipe(estabId: string, ligado: boolean) {
   if (m?.papel !== "dono") return { erro: "Só o dono pode fazer isso." };
   const { error } = await p.db.from("membros").update({ avisos_equipe: ligado }).eq("id", m.id);
   return error ? { erro: "Não deu para salvar." } : { ok: true as const };
+}
+
+export async function gerarTemaAcao(estabId: string, pedido: PedidoTema) {
+  const p = await preparar();
+  if ("erro" in p) return p;
+  return gerarTema(p.db, p.u, estabId, pedido);
+}
+
+export async function aplicarTemaAcao(estabId: string, tema: Tema | null) {
+  const p = await preparar();
+  if ("erro" in p) return p;
+  const r = await aplicarTema(p.db, p.u, estabId, tema);
+  revalidatePath(`/painel/${estabId}/configuracoes`);
+  const { data } = await p.db.from("estabelecimentos").select("slug").eq("id", estabId).maybeSingle();
+  if (data) revalidatePath(`/${data.slug}`);
+  return r;
 }
 
 const EXTENSAO: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
