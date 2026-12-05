@@ -1,8 +1,10 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { Logo } from "@/components/marca/Logo";
 import { Aviso } from "@/components/ui";
 import { conferirAdmin, resumoAdmin } from "@/lib/admin";
+import { avisarTentativaAdmin } from "@/lib/push";
 import { usuarioAtual } from "@/lib/sessao";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { BotaoEstabelecimento } from "./BotaoEstabelecimento";
@@ -14,7 +16,11 @@ const quando = (iso: string) => new Intl.DateTimeFormat("pt-BR", { timeZone: "Am
 export default async function Admin() {
   const db = criarClienteAdmin();
   const ip = ((await headers()).get("x-forwarded-for") ?? "anon").split(",")[0].trim();
-  if (!(await conferirAdmin(db, await usuarioAtual(), ip))) notFound();
+  const u = await usuarioAtual();
+  if (!(await conferirAdmin(db, u, ip))) {
+    after(() => avisarTentativaAdmin({ uid: u?.id ?? null, email: u?.email ?? null, ip }));
+    notFound();
+  }
   const r = await resumoAdmin(db);
 
   return (

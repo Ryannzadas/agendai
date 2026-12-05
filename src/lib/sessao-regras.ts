@@ -7,11 +7,14 @@ export function rotaVoltaSegura(volta: string | null | undefined): string {
 }
 
 /** E-mails com acesso ao /admin (variável ADMIN_EMAILS, separados por vírgula). */
-export function ehAdmin(email: string | null | undefined): boolean {
-  if (!email) return false;
-  const lista = (process.env.ADMIN_EMAILS ?? "")
+export function emailsAdmin(): string[] {
+  return (process.env.ADMIN_EMAILS ?? "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
-  return lista.includes(email.trim().toLowerCase());
+}
+
+export function ehAdmin(email: string | null | undefined): boolean {
+  if (!email) return false;
+  return emailsAdmin().includes(email.trim().toLowerCase());
 }
