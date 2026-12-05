@@ -7,7 +7,7 @@ import { aplicarTema, gerarTema, type PedidoTema } from "@/lib/nucleo/tema";
 import * as equipe from "@/lib/nucleo/equipe";
 import * as nucleo from "@/lib/nucleo/estabelecimentos";
 import { papelNo } from "@/lib/nucleo/estabelecimentos";
-import { validarImagem } from "@/lib/nucleo/validacao";
+import { tipoPeloConteudo, validarImagem } from "@/lib/nucleo/validacao";
 import { limitar, travado } from "@/lib/seguranca";
 import { usuarioAtual } from "@/lib/sessao";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
@@ -155,6 +155,8 @@ export async function enviarImagem(estabId: string, tipo: "logo" | "capa" | "ser
   if (!(arquivo instanceof File)) return { erro: "Escolha uma imagem." };
   const invalida = validarImagem(arquivo);
   if (invalida) return { erro: invalida };
+  // O tipo informado pelo navegador pode ser falso: confere pelos primeiros bytes do arquivo.
+  if (tipoPeloConteudo(new Uint8Array(await arquivo.slice(0, 12).arrayBuffer())) !== arquivo.type) return { erro: "Envie uma imagem JPG, PNG ou WebP." };
   if (await limitar("imagem", p.u.id, 20, 3600)) return { erro: "Muitos envios em pouco tempo. Espere um pouco." };
 
   const caminho = `estab/${estabId}/${tipo}/${crypto.randomUUID()}.${EXTENSAO[arquivo.type]}`;

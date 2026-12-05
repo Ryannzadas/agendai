@@ -3,7 +3,7 @@ import { z } from "zod";
 import { normalizarTelefone } from "../telefone";
 import type { Resultado, Usuario } from "./estabelecimentos";
 import { papelNo } from "./estabelecimentos";
-import { type JornadaEntrada, validarJornadas } from "./validacao";
+import { ehImagemNossa, type JornadaEntrada, validarJornadas } from "./validacao";
 
 /** Regras do profissional: perfil, jornada e folgas. O próprio membro ou o dono do estabelecimento podem mexer. */
 
@@ -23,7 +23,7 @@ export async function salvarPerfilMembro(db: Db, u: Usuario, membroId: string, d
   if (nome.length < 1 || nome.length > 60) return { erro: "O nome precisa ter de 1 a 60 letras." };
   const linha: Record<string, unknown> = { nome_exibicao: nome };
   if (d.fotoUrl !== undefined) {
-    if (d.fotoUrl !== null && !z.url().safeParse(d.fotoUrl).success) return { erro: "Foto inválida." };
+    if (d.fotoUrl !== null && !ehImagemNossa(d.fotoUrl)) return { erro: "Foto inválida." };
     linha.foto_url = d.fotoUrl;
   }
   if (d.whatsapp !== undefined) {

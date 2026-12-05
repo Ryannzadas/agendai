@@ -3,7 +3,10 @@ import { z } from "zod";
 import { limitar } from "../seguranca";
 import { normalizarTelefone } from "../telefone";
 import { gerarToken, hashToken } from "../tokens";
-import { validarSlug } from "./validacao";
+import { ehImagemNossa, validarSlug } from "./validacao";
+
+/** Foto, logo e capa: só imagens enviadas pelo próprio Agendaí. */
+const urlImagem = z.url().refine((u) => ehImagemNossa(u), "Use uma imagem enviada pelo Agendaí.");
 
 /**
  * Regras do painel do dono. Recebem o cliente admin (ignora a RLS), então cada função confere
@@ -62,8 +65,8 @@ const camposEstabelecimento = z
     endereco: z.string().trim().max(200),
     whatsapp: z.string().trim().max(25),
     aviso: z.string().trim().max(500),
-    logoUrl: z.url().nullable(),
-    capaUrl: z.url().nullable(),
+    logoUrl: urlImagem.nullable(),
+    capaUrl: urlImagem.nullable(),
     passoMin: z.union([z.literal(15), z.literal(30), z.literal(60)]),
     antecedenciaMin: z.number().int().min(0).max(10080),
     diasAFrente: z.number().int().min(1).max(180),
@@ -102,7 +105,7 @@ const servicoEsquema = z.object({
   nome: z.string().trim().min(2, "O nome do serviço precisa ter pelo menos 2 letras.").max(60),
   precoCentavos: z.number().int().min(0).max(10_000_000),
   duracaoMin: z.number().int().min(5, "A duração precisa ser de 5 a 480 minutos.").max(480, "A duração precisa ser de 5 a 480 minutos."),
-  fotoUrl: z.url().nullable().optional(),
+  fotoUrl: urlImagem.nullable().optional(),
   profissionais: z.array(z.uuid()).max(50),
 });
 

@@ -37,3 +37,23 @@ export function validarImagem(arquivo: { type: string; size: number }): string |
   if (arquivo.size > TAMANHO_MAX_IMAGEM) return "A imagem precisa ter até 2 MB.";
   return null;
 }
+
+/** Só aceita imagens do próprio bucket "imagens" do Supabase do projeto (nada de link de fora). */
+export function ehImagemNossa(url: string, supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""): boolean {
+  try {
+    const base = `${new URL(supabaseUrl).origin}/storage/v1/object/public/imagens/`;
+    const u = new URL(url);
+    return u.protocol === "https:" && u.href.startsWith(base);
+  } catch {
+    return false;
+  }
+}
+
+/** Tipo real da imagem pelos primeiros bytes (o tipo que o navegador informa pode ser falso). */
+export function tipoPeloConteudo(b: Uint8Array): (typeof TIPOS_IMAGEM)[number] | null {
+  const txt = (de: number, ate: number) => String.fromCharCode(...b.slice(de, ate));
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+  if (b[0] === 0x89 && txt(1, 4) === "PNG") return "image/png";
+  if (txt(0, 4) === "RIFF" && txt(8, 12) === "WEBP") return "image/webp";
+  return null;
+}
